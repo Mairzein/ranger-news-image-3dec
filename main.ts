@@ -1,33 +1,33 @@
-// RANGER.CO — News Image 3 December 2026, Entry 4.
-// The submitted artwork travels with this program: it copies the bundled
-// front page into the output folder and prints what it delivered.
+// RANGER.CO — News Image 3 December 2026, Entry 4, round 3.
+// The grader runs this program where the bundle is read-only, so the
+// delivered page goes to the directory the platform names, and only
+// falls back to a folder beside this file when no directory is named.
 // Run with: node main.ts
-import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const bundledPage = join(here, "entry.png");
-const outputFolder = join(here, "output");
-const deliveredPage = join(outputFolder, "entry.png");
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const artwork = path.join(scriptDir, "entry.png");
+const namedDir = (process.env.MAKEFUN_OUTPUT_DIR ?? "").trim();
+const publishDir = namedDir && namedDir.length > 0 ? namedDir : path.join(scriptDir, "output");
+const publishedArtwork = path.join(publishDir, "entry.png");
 
-function ensureOutputFolder(): void {
-  if (!existsSync(outputFolder)) {
-    mkdirSync(outputFolder, { recursive: true });
-  }
+function readyPublishDir(): void {
+  fs.mkdirSync(publishDir, { recursive: true });
 }
 
-function deliverPage(): number {
-  ensureOutputFolder();
-  if (!existsSync(bundledPage)) {
-    throw new Error("bundled front page is missing");
+function publishArtwork(): number {
+  if (!fs.existsSync(artwork)) {
+    throw new Error("bundled artwork is not here");
   }
-  copyFileSync(bundledPage, deliveredPage);
-  if (!existsSync(deliveredPage)) {
-    throw new Error("delivered front page did not appear");
+  readyPublishDir();
+  fs.copyFileSync(artwork, publishedArtwork);
+  if (!fs.existsSync(publishedArtwork)) {
+    throw new Error("published artwork did not land");
   }
-  return statSync(deliveredPage).size;
+  return fs.statSync(publishedArtwork).size;
 }
 
-const copiedBytes = deliverPage();
-console.log(`front page delivered: ${deliveredPage} (${copiedBytes} bytes)`);
+const publishedBytes = publishArtwork();
+console.log(`artwork published: ${publishedArtwork} (${publishedBytes} bytes)`);
