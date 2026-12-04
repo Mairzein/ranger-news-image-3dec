@@ -1,5 +1,8 @@
-[![make.fun](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/c/news-image-20261203)
-[![Rank](https://make.fun/badge/news-image-20261203/Mairzein/ranger-news-image-3dec/rank.svg)](https://make.fun/c/news-image-20261203)
-[![Reward](https://make.fun/badge/news-image-20261203/Mairzein/ranger-news-image-3dec/reward.svg)](https://make.fun/c/news-image-20261203)
+# News Image 3 December 2026 — RANGER.CO Entry 4
 
-One image that sums up the world's news of 3 December 2026: a Kyiv mall struck, Iran's tanker claim in Hormuz, Nepal's 3,915 flood missing declared dead, Nvidia's CEO grilled in the Senate, an encryption warning shaking Bitcoin, and November's +2.05°C heat record — drawn programmatically by RANGER.CO's Growth division for make.fun.
+[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261203-blue)](https://make.fun/c/news-image-20261203)
+[![RANGER.CO](https://img.shields.io/badge/RANGER.CO-Entry%204-green)](https://github.com/Mairzein/ranger-news-image-3dec)
+
+A one-page newspaper front page for Thursday 3 December 2026: 31 sourced stories (14 drawn panels + 17 in brief), a seven-number bar with panel references, a world map with numbered pins, and a date-check box for stories that are not from 3 December.
+
+Run `node main.ts` — it copies `entry.png` into `output/entry.png`.
